@@ -11,5 +11,8 @@
   "devDependencies": {
     "sass": "^1.94.2",
     "vite": "^7.2.4"
+  },
+  "dependencies": {
+    "swiper": "^14.4.0"
   }
 }

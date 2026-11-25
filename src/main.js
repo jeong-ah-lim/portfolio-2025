@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
         root: null,
         threshold: 0.5,
         rootMargin: "0px 0px -20% 0px",
-      }
+      },
     );
 
     lines.forEach((line) => aboutIO.observe(line));
@@ -81,7 +81,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!targetSection) return;
 
     const headerHeight = getHeaderHeight();
-    const baseTop = window.pageYOffset + targetSection.getBoundingClientRect().top;
+    const baseTop =
+      window.pageYOffset + targetSection.getBoundingClientRect().top;
 
     // 기본은 헤더에 안 가리게 위로 당김(-)
     // contact는 더 아래로 보내고 싶으면 (+)로
@@ -121,9 +122,16 @@ document.addEventListener("DOMContentLoaded", () => {
   //    - IntersectionObserver로 "근처에서만" scroll 핸들러 활성화
   //    - requestAnimationFrame으로 transform 업데이트 최적화
   // ==============================
+  const swiper = new Swiper("#projects", {
+    slidesPerView: "auto",
+    spaceBetween: 20,
+    freeMode: true,
+    mousewheel: {
+      forceToAxis: true,
+    },
+  });
   const projectsSection = document.querySelector("#projects");
-  const projectsInner =
-    projectsSection?.querySelector(".projectsInner")
+  const projectsInner = projectsSection?.querySelector(".projectsInner");
 
   if (projectsSection && projectsInner) {
     let maxTranslateX = 0;
@@ -204,7 +212,9 @@ document.addEventListener("DOMContentLoaded", () => {
       ([entry]) => {
         if (entry.isIntersecting && !active) {
           active = true;
-          window.addEventListener("scroll", onScrollProjects, { passive: true });
+          window.addEventListener("scroll", onScrollProjects, {
+            passive: true,
+          });
           window.addEventListener("resize", onResizeProjects);
           onScrollProjects(); // 즉시 반영
         }
@@ -219,7 +229,7 @@ document.addEventListener("DOMContentLoaded", () => {
         root: null,
         threshold: 0,
         rootMargin: "200px 0px 200px 0px", // 근처 오면 미리 켜기
-      }
+      },
     );
 
     projectsIO.observe(projectsSection);
