@@ -166,7 +166,7 @@ body {
       background-size: cover;
       background-attachment: fixed;
       background-position: center;
-      @include mobile-sm {
+      @media screen and (max-width: 768px) {
         background: url(/images/key_visual_mo.png) no-repeat 0 0;
         background-size: cover;
         background-attachment: initial;
